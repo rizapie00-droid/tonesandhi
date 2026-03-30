@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聲調 · Модуляція тонів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:    #1e001e;
+  --sage:    #a8b89e;
+  --moss:    #71815d;
+  --deep:    #021c11;
+  --pearl:   #D5D5D5;
+  --rose:    #9c5d7a;
+  --cream:   #f7f4ef;
+  --ivory:   #faf8f4;
+  --sage-lt: #edf2e9;
+  --sage-mid:#c9d8c2;
+  --rose-lt: #f5eaf0;
+  --dark-lt: #3d0a3d;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--ivory);
+  color: var(--dark);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── DECORATIVE ELEMENTS ─── */
+.pearl {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0%, var(--sage-mid) 50%, var(--moss) 100%);
+  vertical-align: middle;
+  margin: 0 5px;
+  flex-shrink: 0;
+}
+.pearl-lg {
+  width: 10px; height: 10px;
+  background: radial-gradient(circle at 35% 35%, #fff 0%, var(--pearl) 45%, var(--sage) 100%);
+}
+.pearl-rose {
+  background: radial-gradient(circle at 35% 35%, #fff 0%, #e8c5d8 45%, var(--rose) 100%);
+}
+.pearl-string {
+  display: flex; align-items: center; gap: 0;
+}
+.pearl-string::before,
+.pearl-string::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--sage-mid), transparent);
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--dark);
+  color: var(--pearl);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+.header-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ivory);
+  margin-bottom: .6rem;
+  letter-spacing: -.01em;
+}
+h1 em {
+  font-style: italic;
+  color: var(--sage);
+}
+.header-subtitle {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--sage-mid);
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+.header-chars {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--dark-lt);
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: .1em;
+  pointer-events: none;
+  user-select: none;
+}
+.header-chars span {
+  color: rgba(168,184,158,.18);
+}
+.header-pearl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* nav dots */
+.nav-pills {
+  display: flex;
+  gap: 6px;
+  margin-top: 2rem;
+}
+.nav-pill {
+  padding: 7px 18px;
+  border: 0.5px solid rgba(168,184,158,.4);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  color: var(--sage);
+  cursor: pointer;
+  background: transparent;
+  transition: all .2s;
+  text-decoration: none;
+}
+.nav-pill:hover,
+.nav-pill.active {
+  background: var(--sage);
+  color: var(--dark);
+  border-color: var(--sage);
+}
+
+/* shell decoration */
+.shell-deco {
+  position: absolute;
+  top: 0; right: 0;
+  width: 220px; height: 100%;
+  opacity: .06;
+  pointer-events: none;
+  background-image: repeating-radial-gradient(
+    circle at 70% 50%,
+    var(--sage) 0px, transparent 2px,
+    transparent 18px, var(--sage) 20px
+  );
+}
+
+/* ─── SECTION STRUCTURE ─── */
+.site-main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 3.5rem 0;
+  border-bottom: 0.5px solid var(--sage-mid);
+}
+section:last-child { border-bottom: none; }
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 0.5px;
+  background: var(--sage-mid);
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--dark);
+  margin-bottom: 1.5rem;
+}
+h2 em { font-style: italic; color: var(--moss); }
+
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: .8rem;
+}
+
+/* ─── INTRO / TABLE ─── */
+.duanmu-note {
+  background: var(--sage-lt);
+  border-left: 2px solid var(--moss);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.3rem;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--deep);
+  margin-bottom: 2rem;
+}
+.duanmu-note cite {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--moss);
+  font-style: normal;
+}
+
+/* ─── TONE TABS ─── */
+.tone-tabs {
+  display: flex;
+  gap: 0;
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.tone-tab {
+  flex: 1;
+  padding: 12px 10px;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--moss);
+  transition: all .2s;
+  letter-spacing: .04em;
+}
+.tone-tab.on {
+  background: var(--dark);
+  color: var(--pearl);
+}
+.tone-tab:not(:last-child) {
+  border-right: 0.5px solid var(--sage-mid);
+}
+.tab-panel { display: none; }
+.tab-panel.on { display: block; }
+
+/* ─── RULE CARDS ─── */
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+.rule-card {
+  background: #fff;
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  position: relative;
+  overflow: hidden;
+}
+.rule-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--sage), var(--moss));
+}
+.rule-card.rose::before {
+  background: linear-gradient(90deg, var(--rose-lt), var(--rose));
+}
+.rule-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: .04em;
+}
+.badge-t1 { background: #e8f1fb; color: #0c447c; }
+.badge-t2 { background: #eaf3de; color: #27500a; }
+.badge-t4 { background: #faeeda; color: #633806; }
+.badge-bu { background: var(--rose-lt); color: var(--rose); }
+
+.rule-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+.rule-desc {
+  font-size: 12px;
+  color: var(--moss);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.example-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--ivory);
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.chip:hover {
+  background: var(--sage-lt);
+  border-color: var(--moss);
+}
+.chip-char { font-size: 18px; line-height: 1.3; }
+.chip-pin { font-size: 11px; color: var(--moss); }
+.chip-mean { font-size: 10px; color: var(--pearl); display: none; }
+
+/* ─── SUMMARY TABLE ─── */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 1.5rem;
+}
+.summary-table th {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--moss);
+  padding: 8px 14px;
+  border-bottom: 0.5px solid var(--sage-mid);
+  text-align: left;
+}
+.summary-table td {
+  padding: 12px 14px;
+  border-bottom: 0.5px solid var(--sage-lt);
+  vertical-align: middle;
+}
+.summary-table tr:last-child td { border-bottom: none; }
+.summary-table td:first-child {
+  font-size: 22px;
+  font-family: 'Cormorant Garamond', serif;
+}
+.tone-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ─── SYNTAX NOTE ─── */
+.syntax-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 560px) { .syntax-pair { grid-template-columns: 1fr; } }
+
+.syntax-card {
+  background: #fff;
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+.syntax-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--dark);
+}
+.syntax-card .pin { font-size: 13px; color: var(--moss); margin-bottom: 8px; }
+.syntax-card .explain { font-size: 12px; line-height: 1.6; color: #444; }
+.highlight-blue {
+  display: inline-block;
+  background: #e8f1fb; color: #0c447c;
+  padding: 1px 7px; border-radius: 6px;
+  font-weight: 500;
+}
+.highlight-green {
+  display: inline-block;
+  background: #eaf3de; color: #27500a;
+  padding: 1px 7px; border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ─── LEVEL TABS (exercises) ─── */
+.level-tabs {
+  display: flex;
+  gap: 0;
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.ltab {
+  flex: 1;
+  padding: 11px 8px;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--moss);
+  line-height: 1.4;
+  transition: all .2s;
+}
+.ltab.on { background: var(--dark); color: var(--pearl); }
+.ltab:not(:last-child) { border-right: 0.5px solid var(--sage-mid); }
+
+.lvl-panel { display: none; }
+.lvl-panel.on { display: block; }
+
+/* ─── EXERCISE CARDS ─── */
+.ex-card {
+  background: #fff;
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 10px;
+  transition: border-color .2s, background .2s;
+}
+.ex-card.answered-ok { border-color: var(--moss); background: var(--sage-lt); }
+.ex-card.answered-err { border-color: #a32d2d; background: #fcebeb; }
+
+.q-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.chinese-text { font-size: 22px; line-height: 1.5; letter-spacing: .03em; }
+
+.blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px; height: 34px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--sage);
+  font-size: 18px; font-weight: 500;
+  vertical-align: middle;
+  background: transparent;
+  color: var(--dark);
+  transition: all .2s;
+  font-family: 'Cormorant Garamond', serif;
+}
+.blank.ok { background: var(--sage-lt); border-color: var(--moss); border-style: solid; color: var(--deep); }
+.blank.err { background: #fcebeb; border-color: #a32d2d; border-style: solid; color: #791f1f; }
+
+.pin-hint { font-size: 12px; color: var(--moss); margin-bottom: 6px; line-height: 1.8; }
+.pin-hint .ph { color: var(--dark); font-weight: 500; }
+.meaning-hint { font-size: 12px; color: #888; margin-bottom: 10px; }
+
+.opts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+button.opt-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: 'Jost', sans-serif;
+  cursor: pointer;
+  border: 0.5px solid var(--sage-mid);
+  background: transparent;
+  color: var(--dark);
+  transition: all .15s;
+}
+button.opt-btn:hover { background: var(--sage-lt); border-color: var(--moss); }
+button.opt-btn.chosen-ok { background: var(--sage-lt); border-color: var(--moss); color: var(--deep); font-weight: 500; }
+button.opt-btn.chosen-err { background: #fcebeb; border-color: #a32d2d; color: #791f1f; }
+button.opt-btn.reveal { background: var(--sage-lt); border-color: var(--moss); color: var(--deep); }
+button.opt-btn:disabled { opacity: .55; cursor: default; }
+
+.fb { font-size: 12px; min-height: 18px; color: #888; line-height: 1.5; }
+.fb.ok { color: var(--deep); font-weight: 500; }
+.fb.err { color: #a32d2d; }
+
+/* text block level 3 */
+.text-block {
+  background: #fff;
+  border-left: 3px solid var(--sage);
+  border-top: 0.5px solid var(--sage-mid);
+  border-right: 0.5px solid var(--sage-mid);
+  border-bottom: 0.5px solid var(--sage-mid);
+  border-radius: 0 12px 12px 0;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 2.4;
+  letter-spacing: .02em;
+}
+.text-block.answered-ok { border-left-color: var(--moss); }
+.text-block .pin-sub {
+  font-size: 12px; color: var(--moss);
+  display: block; line-height: 1.6; margin-bottom: 8px;
+  font-family: 'Jost', sans-serif;
+}
+
+/* score strip */
+.score-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 1.3rem;
+  background: var(--sage-lt);
+  border: 0.5px solid var(--sage-mid);
+  border-radius: 12px;
+  margin-top: 1.5rem;
+}
+.score-big { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--dark); }
+.score-lab { font-size: 12px; color: var(--moss); }
+.reset-btn {
+  margin-left: auto;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: 'Jost', sans-serif;
+  cursor: pointer;
+  border: 0.5px solid var(--sage-mid);
+  background: #fff;
+  color: var(--dark);
+  transition: all .15s;
+}
+.reset-btn:hover { background: var(--sage-lt); border-color: var(--moss); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark);
+  color: var(--sage);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+footer .footer-char {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: rgba(168,184,158,.3);
+  display: block;
+  margin-bottom: .8rem;
+}
+.footer-pearl-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 1rem;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .55s ease both; }
+.fade-up:nth-child(2) { animation-delay: .1s; }
+.fade-up:nth-child(3) { animation-delay: .2s; }
+.fade-up:nth-child(4) { animation-delay: .3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .header-chars { display: none; }
+  .rule-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════ HEADER ════════════════════════════ -->
+<header>
+  <div class="shell-deco"></div>
+  <div class="header-inner">
+    <div class="header-label">
+      <span class="pearl pearl-rose"></span>
+      Фонологія путунхуа · Tone Sandhi
+      <span class="pearl"></span>
+    </div>
+    <h1>Модуляція тонів<br><em>一 та 不</em></h1>
+    <p class="header-subtitle">Як змінюється тон залежно від контексту — теорія, правила та інтерактивні вправи на основі Duanmu (2007)</p>
+    <div class="header-pearl-row">
+      <span class="pearl pearl-lg"></span>
+      <span class="pearl"></span>
+      <span class="pearl pearl-rose"></span>
+      <span class="pearl"></span>
+      <span class="pearl pearl-lg"></span>
+    </div>
+    <nav class="nav-pills">
+      <a class="nav-pill active" href="#theory">Теорія</a>
+      <a class="nav-pill" href="#syntax">Синтаксис</a>
+      <a class="nav-pill" href="#practice">Вправи</a>
+    </nav>
+  </div>
+  <div class="header-chars"><span>一</span><span>不</span></div>
+</header>
+
+<!-- ════════════════════════════ MAIN ════════════════════════════ -->
+<main class="site-main">
+
+  <!-- ── THEORY ── -->
+  <section id="theory">
+    <div class="section-eyebrow"><span class="pearl"></span> Теорія</div>
+    <h2>Правила <em>tone sandhi</em></h2>
+
+    <div class="duanmu-note">
+      Слова 一 і 不 мають лексичні тони, але змінюють їх залежно від наступного складу. За Duanmu (2007, §10.6.8), ці зміни обов'язкові для більшості мовців — на відміну від 七 і 八, де модуляція вже майже вийшла з вжитку.
+      <cite>— San Duanmu. The Phonology of Standard Chinese. OUP, 2007.</cite>
+    </div>
+
+    <div class="tone-tabs">
+      <button class="tone-tab on" onclick="showToneTab('yi',this)">一 (yī) &nbsp;·&nbsp; «один»</button>
+      <button class="tone-tab" onclick="showToneTab('bu',this)">不 (bù) &nbsp;·&nbsp; «не»</button>
+    </div>
+
+    <!-- 一 -->
+    <div class="tab-panel on" id="tt-yi">
+      <div class="rule-grid">
+        <div class="rule-card fade-up">
+          <div class="rule-badge badge-t1"><span class="pearl" style="width:5px;height:5px"></span>T1</div>
+          <div class="rule-title">Ізольовано або в кінці</div>
+          <div class="rule-desc">Цитатна форма — перший тон</div>
+          <div class="example-chips">
+            <div class="chip"><span class="chip-char">一</span><span class="chip-pin">yī</span></div>
+            <div class="chip"><span class="chip-char">第一</span><span class="chip-pin">dì-yī</span></div>
+          </div>
+        </div>
+        <div class="rule-card fade-up">
+          <div class="rule-badge badge-t2"><span class="pearl" style="width:5px;height:5px"></span>T4 → T2</div>
+          <div class="rule-title">Перед 4-м тоном → стає 2-м</div>
+          <div class="rule-desc">一 + T4 → yí + T4</div>
+          <div class="example-chips">
+            <div class="chip"><span class="chip-char">一个</span><span class="chip-pin">yí gè</span></div>
+            <div class="chip"><span class="chip-char">一样</span><span class="chip-pin">yíyàng</span></div>
+            <div class="chip"><span class="chip-char">一定</span><span class="chip-pin">yídìng</span></div>
+            <div class="chip"><span class="chip-char">一共</span><span class="chip-pin">yígòng</span></div>
+          </div>
+        </div>
+        <div class="rule-card fade-up">
+          <div class="rule-badge badge-t4"><span class="pearl" style="width:5px;height:5px"></span>T1/2/3 → T4</div>
+          <div class="rule-title">Перед 1-м, 2-м або 3-м → стає 4-м</div>
+          <div class="rule-desc">一 + T1/T2/T3 → yì + T1/T2/T3</div>
+          <div class="example-chips">
+            <div class="chip"><span class="chip-char">一天</span><span class="chip-pin">yì tiān</span></div>
+            <div class="chip"><span class="chip-char">一年</span><span class="chip-pin">yì nián</span></div>
+            <div class="chip"><span class="chip-char">一碗</span><span class="chip-pin">yì wǎn</span></div>
+            <div class="chip"><span class="chip-char">一起</span><span class="chip-pin">yìqǐ</span></div>
+            <div class="chip"><span class="chip-char">一直</span><span class="chip-pin">yìzhí</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 不 -->
+    <div class="tab-panel" id="tt-bu">
+      <div class="rule-grid">
+        <div class="rule-card rose fade-up">
+          <div class="rule-badge badge-bu">T4</div>
+          <div class="rule-title">Ізольовано або перед T1/T2/T3</div>
+          <div class="rule-desc">Цитатна форма — четвертий тон</div>
+          <div class="example-chips">
+            <div class="chip"><span class="chip-char">不加</span><span class="chip-pin">bù jiā</span></div>
+            <div class="chip"><span class="chip-char">不来</span><span class="chip-pin">bù lái</span></div>
+            <div class="chip"><span class="chip-char">不买</span><span class="chip-pin">bù mǎi</span></div>
+            <div class="chip"><span class="chip-char">不知道</span><span class="chip-pin">bù zhīdào</span></div>
+          </div>
+        </div>
+        <div class="rule-card rose fade-up">
+          <div class="rule-badge badge-bu">T4 → T2</div>
+          <div class="rule-title">Перед 4-м тоном → стає 2-м</div>
+          <div class="rule-desc">不 + T4 → bú + T4</div>
+          <div class="example-chips">
+            <div class="chip"><span class="chip-char">不是</span><span class="chip-pin">bú shì</span></div>
+            <div class="chip"><span class="chip-char">不要</span><span class="chip-pin">bú yào</span></div>
+            <div class="chip"><span class="chip-char">不对</span><span class="chip-pin">bú duì</span></div>
+            <div class="chip"><span class="chip-char">不错</span><span class="chip-pin">bú cuò</span></div>
+            <div class="chip"><span class="chip-char">不客气</span><span class="chip-pin">bú kèqi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary table -->
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Слово</th>
+          <th>Ізольовано / фінально</th>
+          <th>Перед T4</th>
+          <th>Перед T1, T2, T3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>一 <span style="font-size:13px;color:var(--moss)">'один'</span></td>
+          <td><span class="tone-pill badge-t1">T1 · yī</span></td>
+          <td><span class="tone-pill badge-t2">T2 · yí</span></td>
+          <td><span class="tone-pill badge-t4">T4 · yì</span></td>
+        </tr>
+        <tr>
+          <td>不 <span style="font-size:13px;color:var(--moss)">'не'</span></td>
+          <td><span class="tone-pill badge-t4">T4 · bù</span></td>
+          <td><span class="tone-pill badge-bu">T2 · bú</span></td>
+          <td><span class="tone-pill badge-t4">T4 · bù</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── SYNTAX ── -->
+  <section id="syntax">
+    <div class="section-eyebrow"><span class="pearl pearl-rose"></span> Синтаксис</div>
+    <h2>Тон залежить від <em>структури</em></h2>
+    <p style="font-size:14px;line-height:1.8;color:#555;margin-bottom:1.8rem;max-width:600px">Duanmu наводить ключовий приклад: 一 між двома T2 може мати різний тон залежно від синтаксичної позиції — не від лінійного сусіда.</p>
+
+    <div class="syntax-pair">
+      <div class="syntax-card">
+        <h4>十一年</h4>
+        <div class="pin">shí · <span class="highlight-blue">yī</span> · nián</div>
+        <div class="explain">«Одинадцять років» — 一 стоїть у <strong>фінальній позиції</strong> всередині [十一] → тон <span class="highlight-blue">T1</span>, незмінний.</div>
+      </div>
+      <div class="syntax-card">
+        <h4>忙一年</h4>
+        <div class="pin">máng · <span class="highlight-green">yì</span> · nián</div>
+        <div class="explain">«Бути зайнятим рік» — 一 стоїть на <strong>початку нової фрази</strong> [一年] перед T2 → тон <span class="highlight-green">T4</span>.</div>
+      </div>
+    </div>
+
+    <div class="duanmu-note" style="margin-top:1rem">
+      Один і той самий лінійний контекст (T2 · 一 · T2), але різні тони 一. Висновок: tone sandhi чутливий до синтаксичної структури, а не лише до сусідніх звуків.
+    </div>
+
+    <h3 style="margin-top:2rem">Опціональні модуляції</h3>
+    <p style="font-size:14px;line-height:1.8;color:#555;margin-bottom:1rem">Для 七 і 八 модуляція стала необов'язковою. Сучасна норма — T1 в усіх позиціях.</p>
+    <div class="example-chips" style="gap:8px">
+      <div class="chip" style="padding:8px 14px">
+        <span class="chip-char">七</span>
+        <span class="chip-pin">qī — завжди T1</span>
+      </div>
+      <div class="chip" style="padding:8px 14px">
+        <span class="chip-char">八</span>
+        <span class="chip-pin">bā — завжди T1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXERCISES ── -->
+  <section id="practice">
+    <div class="section-eyebrow"><span class="pearl"></span> Вправи</div>
+    <h2>Практика · три рівні</h2>
+
+    <div class="level-tabs">
+      <button class="ltab on" onclick="setLevel(0)">Рівень 1<br><span style="font-weight:300;font-size:11px">Словосполучення</span></button>
+      <button class="ltab" onclick="setLevel(1)">Рівень 2<br><span style="font-weight:300;font-size:11px">Речення</span></button>
+      <button class="ltab" onclick="setLevel(2)">Рівень 3<br><span style="font-weight:300;font-size:11px">Абзаци</span></button>
+    </div>
+
+    <!-- LV 1 -->
+    <div class="lvl-panel on" id="lv0">
+      <p style="font-size:13px;color:var(--moss);margin-bottom:1.2rem">Визнач тон 一 або 不 у кожному словосполученні.</p>
+
+      <div class="ex-card" id="e1_0">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_0">?</span>杯</span></div>
+        <div class="pin-hint"><span class="ph">___</span> bēi</div>
+        <div class="meaning-hint">одна чашка — bēi T1</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_0','yī T1',false,'e1_0','b1_0')">yī T1</button>
+          <button class="opt-btn" onclick="ans('1_0','yí T2',false,'e1_0','b1_0')">yí T2</button>
+          <button class="opt-btn" onclick="ans('1_0','yì T4',true,'e1_0','b1_0')">yì T4</button>
+        </div>
+        <div class="fb" id="f1_0"></div>
+      </div>
+
+      <div class="ex-card" id="e1_1">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_1">?</span>件</span></div>
+        <div class="pin-hint"><span class="ph">___</span> jiàn</div>
+        <div class="meaning-hint">одна штука (одяг) — jiàn T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_1','yī T1',false,'e1_1','b1_1')">yī T1</button>
+          <button class="opt-btn" onclick="ans('1_1','yí T2',true,'e1_1','b1_1')">yí T2</button>
+          <button class="opt-btn" onclick="ans('1_1','yì T4',false,'e1_1','b1_1')">yì T4</button>
+        </div>
+        <div class="fb" id="f1_1"></div>
+      </div>
+
+      <div class="ex-card" id="e1_2">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_2">?</span>起</span></div>
+        <div class="pin-hint"><span class="ph">___</span> qǐ</div>
+        <div class="meaning-hint">разом — qǐ T3</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_2','yī T1',false,'e1_2','b1_2')">yī T1</button>
+          <button class="opt-btn" onclick="ans('1_2','yí T2',false,'e1_2','b1_2')">yí T2</button>
+          <button class="opt-btn" onclick="ans('1_2','yì T4',true,'e1_2','b1_2')">yì T4</button>
+        </div>
+        <div class="fb" id="f1_2"></div>
+      </div>
+
+      <div class="ex-card" id="e1_3">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_3">?</span>定</span></div>
+        <div class="pin-hint"><span class="ph">___</span> dìng</div>
+        <div class="meaning-hint">обов'язково — dìng T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_3','yī T1',false,'e1_3','b1_3')">yī T1</button>
+          <button class="opt-btn" onclick="ans('1_3','yí T2',true,'e1_3','b1_3')">yí T2</button>
+          <button class="opt-btn" onclick="ans('1_3','yì T4',false,'e1_3','b1_3')">yì T4</button>
+        </div>
+        <div class="fb" id="f1_3"></div>
+      </div>
+
+      <div class="ex-card" id="e1_4">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_4">?</span>直</span></div>
+        <div class="pin-hint"><span class="ph">___</span> zhí</div>
+        <div class="meaning-hint">весь час — zhí T2</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_4','yī T1',false,'e1_4','b1_4')">yī T1</button>
+          <button class="opt-btn" onclick="ans('1_4','yí T2',false,'e1_4','b1_4')">yí T2</button>
+          <button class="opt-btn" onclick="ans('1_4','yì T4',true,'e1_4','b1_4')">yì T4</button>
+        </div>
+        <div class="fb" id="f1_4"></div>
+      </div>
+
+      <div class="ex-card" id="e1_5">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_5">?</span>好意思</span></div>
+        <div class="pin-hint"><span class="ph">___</span> hǎo yìsi</div>
+        <div class="meaning-hint">не соромитися — hǎo T3</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_5','bù T4',true,'e1_5','b1_5')">bù T4</button>
+          <button class="opt-btn" onclick="ans('1_5','bú T2',false,'e1_5','b1_5')">bú T2</button>
+        </div>
+        <div class="fb" id="f1_5"></div>
+      </div>
+
+      <div class="ex-card" id="e1_6">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_6">?</span>错</span></div>
+        <div class="pin-hint"><span class="ph">___</span> cuò</div>
+        <div class="meaning-hint">непогано — cuò T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_6','bù T4',false,'e1_6','b1_6')">bù T4</button>
+          <button class="opt-btn" onclick="ans('1_6','bú T2',true,'e1_6','b1_6')">bú T2</button>
+        </div>
+        <div class="fb" id="f1_6"></div>
+      </div>
+
+      <div class="ex-card" id="e1_7">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_7">?</span>客气</span></div>
+        <div class="pin-hint"><span class="ph">___</span> kèqi</div>
+        <div class="meaning-hint">не церемонся — kè T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_7','bù T4',false,'e1_7','b1_7')">bù T4</button>
+          <button class="opt-btn" onclick="ans('1_7','bú T2',true,'e1_7','b1_7')">bú T2</button>
+        </div>
+        <div class="fb" id="f1_7"></div>
+      </div>
+
+      <div class="ex-card" id="e1_8">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_8">?</span>知道</span></div>
+        <div class="pin-hint"><span class="ph">___</span> zhīdào</div>
+        <div class="meaning-hint">не знати — zhī T1</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_8','bù T4',true,'e1_8','b1_8')">bù T4</button>
+          <button class="opt-btn" onclick="ans('1_8','bú T2',false,'e1_8','b1_8')">bú T2</button>
+        </div>
+        <div class="fb" id="f1_8"></div>
+      </div>
+
+      <div class="ex-card" id="e1_9">
+        <div class="q-row"><span class="chinese-text"><span class="blank" id="b1_9">?</span>明白</span></div>
+        <div class="pin-hint"><span class="ph">___</span> míngbai</div>
+        <div class="meaning-hint">не розуміти — míng T2</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('1_9','bù T4',true,'e1_9','b1_9')">bù T4</button>
+          <button class="opt-btn" onclick="ans('1_9','bú T2',false,'e1_9','b1_9')">bú T2</button>
+        </div>
+        <div class="fb" id="f1_9"></div>
+      </div>
+
+      <div class="score-strip">
+        <div><div class="score-lab">правильно</div><div class="score-big" id="s0">0 / 0</div></div>
+        <button class="reset-btn" onclick="location.reload()">скинути</button>
+      </div>
+    </div>
+
+    <!-- LV 2 -->
+    <div class="lvl-panel" id="lv1">
+      <p style="font-size:13px;color:var(--moss);margin-bottom:1.2rem">Обери правильний тон у повному реченні.</p>
+
+      <div class="ex-card" id="e2_0">
+        <div class="q-row"><span class="chinese-text">我<span class="blank" id="b2_0">?</span>天都喝咖啡。</span></div>
+        <div class="pin-hint">Wǒ <span class="ph">___</span> tiān dōu hē kāfēi.</div>
+        <div class="meaning-hint">Я щодня п'ю каву — tiān T1</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_0','yī',false,'e2_0','b2_0')">yī T1</button>
+          <button class="opt-btn" onclick="ans('2_0','yí',false,'e2_0','b2_0')">yí T2</button>
+          <button class="opt-btn" onclick="ans('2_0','yì',true,'e2_0','b2_0')">yì T4</button>
+        </div>
+        <div class="fb" id="f2_0"></div>
+      </div>
+
+      <div class="ex-card" id="e2_1">
+        <div class="q-row"><span class="chinese-text">她<span class="blank" id="b2_1">?</span>个人住。</span></div>
+        <div class="pin-hint">Tā <span class="ph">___</span> gè rén zhù.</div>
+        <div class="meaning-hint">Вона живе сама — gè T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_1','yī',false,'e2_1','b2_1')">yī T1</button>
+          <button class="opt-btn" onclick="ans('2_1','yí',true,'e2_1','b2_1')">yí T2</button>
+          <button class="opt-btn" onclick="ans('2_1','yì',false,'e2_1','b2_1')">yì T4</button>
+        </div>
+        <div class="fb" id="f2_1"></div>
+      </div>
+
+      <div class="ex-card" id="e2_2">
+        <div class="q-row"><span class="chinese-text">他们<span class="blank" id="b2_2">?</span>起去吃饭。</span></div>
+        <div class="pin-hint">Tāmen <span class="ph">___</span> qǐ qù chīfàn.</div>
+        <div class="meaning-hint">Вони разом пішли їсти — qǐ T3</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_2','yī',false,'e2_2','b2_2')">yī T1</button>
+          <button class="opt-btn" onclick="ans('2_2','yí',false,'e2_2','b2_2')">yí T2</button>
+          <button class="opt-btn" onclick="ans('2_2','yì',true,'e2_2','b2_2')">yì T4</button>
+        </div>
+        <div class="fb" id="f2_2"></div>
+      </div>
+
+      <div class="ex-card" id="e2_3">
+        <div class="q-row"><span class="chinese-text">我<span class="blank" id="b2_3">?</span>会说中文。</span></div>
+        <div class="pin-hint">Wǒ <span class="ph">___</span> huì shuō Zhōngwén.</div>
+        <div class="meaning-hint">Я не вмію говорити китайською — huì T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_3','bù',false,'e2_3','b2_3')">bù T4</button>
+          <button class="opt-btn" onclick="ans('2_3','bú',true,'e2_3','b2_3')">bú T2</button>
+        </div>
+        <div class="fb" id="f2_3"></div>
+      </div>
+
+      <div class="ex-card" id="e2_4">
+        <div class="q-row"><span class="chinese-text">她<span class="blank" id="b2_4">?</span>喜欢吃辣的。</span></div>
+        <div class="pin-hint">Tā <span class="ph">___</span> xǐhuan chī là de.</div>
+        <div class="meaning-hint">Їй не подобається гостра їжа — xǐ T3</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_4','bù',true,'e2_4','b2_4')">bù T4</button>
+          <button class="opt-btn" onclick="ans('2_4','bú',false,'e2_4','b2_4')">bú T2</button>
+        </div>
+        <div class="fb" id="f2_4"></div>
+      </div>
+
+      <div class="ex-card" id="e2_5">
+        <div class="q-row"><span class="chinese-text">今天<span class="blank" id="b2_5">?</span>太冷，<span class="blank" id="b2_5b">?</span>想出门。</span></div>
+        <div class="pin-hint">Jīntiān <span class="ph">___</span> tài lěng, <span class="ph">___</span> xiǎng chūmén.</div>
+        <div class="meaning-hint">Сьогодні не дуже холодно, не хочеться виходити — tài T4 / xiǎng T3</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans2('2_5','bú·bù',true,'e2_5','b2_5','b2_5b','bú','bù')">bú — bù</button>
+          <button class="opt-btn" onclick="ans2('2_5','bù·bú',false,'e2_5','b2_5','b2_5b','bù','bú')">bù — bú</button>
+          <button class="opt-btn" onclick="ans2('2_5','bù·bù',false,'e2_5','b2_5','b2_5b','bù','bù')">bù — bù</button>
+        </div>
+        <div class="fb" id="f2_5"></div>
+      </div>
+
+      <div class="ex-card" id="e2_6">
+        <div class="q-row"><span class="chinese-text">他<span class="blank" id="b2_6">?</span>直在等你。</span></div>
+        <div class="pin-hint">Tā <span class="ph">___</span> zhí zài děng nǐ.</div>
+        <div class="meaning-hint">Він весь час чекав на тебе — zhí T2</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_6','yī',false,'e2_6','b2_6')">yī T1</button>
+          <button class="opt-btn" onclick="ans('2_6','yí',false,'e2_6','b2_6')">yí T2</button>
+          <button class="opt-btn" onclick="ans('2_6','yì',true,'e2_6','b2_6')">yì T4</button>
+        </div>
+        <div class="fb" id="f2_6"></div>
+      </div>
+
+      <div class="ex-card" id="e2_7">
+        <div class="q-row"><span class="chinese-text">这<span class="blank" id="b2_7">?</span>定要做完。</span></div>
+        <div class="pin-hint">Zhè <span class="ph">___</span> dìng yào zuòwán.</div>
+        <div class="meaning-hint">Це обов'язково треба закінчити — dìng T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ans('2_7','yī',false,'e2_7','b2_7')">yī T1</button>
+          <button class="opt-btn" onclick="ans('2_7','yí',true,'e2_7','b2_7')">yí T2</button>
+          <button class="opt-btn" onclick="ans('2_7','yì',false,'e2_7','b2_7')">yì T4</button>
+        </div>
+        <div class="fb" id="f2_7"></div>
+      </div>
+
+      <div class="score-strip">
+        <div><div class="score-lab">правильно</div><div class="score-big" id="s1">0 / 0</div></div>
+        <button class="reset-btn" onclick="location.reload()">скинути</button>
+      </div>
+    </div>
+
+    <!-- LV 3 -->
+    <div class="lvl-panel" id="lv2">
+      <p style="font-size:13px;color:var(--moss);margin-bottom:1.2rem">Визнач усі тони 一 і 不 в абзаці одним вибором.</p>
+
+      <div class="ex-card" id="e3_0">
+        <div class="text-block">
+          <span class="pin-sub">Wǒ yǒu ___ gè péngyou, tā ___ zhí zhù zài Shànghǎi. Tā ___ ài hē chá, měi tiān dōu hē ___ bēi.</span>
+          我有<span class="blank" id="b3_0a">?</span>个朋友，她<span class="blank" id="b3_0b">?</span>直住在上海。她<span class="blank" id="b3_0c">?</span>爱喝茶，每天都喝<span class="blank" id="b3_0d">?</span>杯。
+        </div>
+        <div class="meaning-hint">У мене є одна подруга, вона весь час живе в Шанхаї. Вона любить пити чай, щодня п'є одну чашку.</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ansT('3_0',['yí','yì','bú','yì'],true)">yí · yì · bú · yì</button>
+          <button class="opt-btn" onclick="ansT('3_0',['yī','yì','bù','yī'],false)">yī · yì · bù · yī</button>
+          <button class="opt-btn" onclick="ansT('3_0',['yí','yí','bú','yí'],false)">yí · yí · bú · yí</button>
+        </div>
+        <div class="fb" id="f3_0"></div>
+      </div>
+
+      <div class="ex-card" id="e3_1">
+        <div class="text-block">
+          <span class="pin-sub">Tā ___ shì lǎoshī, ér shì xuésheng. Tā měi tiān jiāo sān gè bān, ___ tài lèi.</span>
+          他<span class="blank" id="b3_1a">?</span>是老师，而是学生。他每天教三个班，<span class="blank" id="b3_1b">?</span>太累。
+        </div>
+        <div class="meaning-hint">Він не вчитель, а студент. Щодня веде три групи, не дуже втомлюється. — 是 shì T4 / 太 tài T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ansT('3_1',['bú','bú'],true)">bú · bú</button>
+          <button class="opt-btn" onclick="ansT('3_1',['bù','bù'],false)">bù · bù</button>
+          <button class="opt-btn" onclick="ansT('3_1',['bú','bù'],false)">bú · bù</button>
+        </div>
+        <div class="fb" id="f3_1"></div>
+      </div>
+
+      <div class="ex-card" id="e3_2">
+        <div class="text-block">
+          <span class="pin-sub">Wǒmen ___ qǐ qù kàn diànyǐng ba! Wǒ yǐjīng mǎi le ___ zhāng piào. Nǐ ___ yào qù ma?</span>
+          我们<span class="blank" id="b3_2a">?</span>起去看电影吧！我已经买了<span class="blank" id="b3_2b">?</span>张票。你<span class="blank" id="b3_2c">?</span>要去吗？
+        </div>
+        <div class="meaning-hint">Ходімо разом дивитися кіно! Я вже купила один квиток. Ти не хочеш іти? — qǐ T3 / zhāng T1 / yào T4</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ansT('3_2',['yì','yì','bú'],true)">yì · yì · bú</button>
+          <button class="opt-btn" onclick="ansT('3_2',['yī','yī','bú'],false)">yī · yī · bú</button>
+          <button class="opt-btn" onclick="ansT('3_2',['yì','yì','bù'],false)">yì · yì · bù</button>
+        </div>
+        <div class="fb" id="f3_2"></div>
+      </div>
+
+      <div class="ex-card" id="e3_3">
+        <div class="text-block">
+          <span class="pin-sub">Māma shuō: "___ néng chī tài duō táng, yě ___ néng hē tài duō kāfēi." Wǒ tóngyì, dàn měi tiān hái shì hē ___ bēi.</span>
+          妈妈说："<span class="blank" id="b3_3a">?</span>能吃太多糖，也<span class="blank" id="b3_3b">?</span>能喝太多咖啡。"我同意，但每天还是喝<span class="blank" id="b3_3c">?</span>杯。
+        </div>
+        <div class="meaning-hint">Мама каже: «Не можна їсти забагато цукру, і не можна пити забагато кави.» Я згодна, але щодня все одно п'ю одну чашку. — néng T2 / bēi T1</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="ansT('3_3',['bù','bù','yì'],true)">bù · bù · yì</button>
+          <button class="opt-btn" onclick="ansT('3_3',['bú','bú','yì'],false)">bú · bú · yì</button>
+          <button class="opt-btn" onclick="ansT('3_3',['bù','bù','yī'],false)">bù · bù · yī</button>
+        </div>
+        <div class="fb" id="f3_3"></div>
+      </div>
+
+      <div class="score-strip">
+        <div><div class="score-lab">правильно</div><div class="score-big" id="s2">0 / 0</div></div>
+        <button class="reset-btn" onclick="location.reload()">скинути</button>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+<footer>
+  <span class="footer-char">聲調</span>
+  <div>Фонологія путунхуа · на основі Duanmu (2007)</div>
+  <div class="footer-pearl-row">
+    <span class="pearl pearl-lg"></span>
+    <span class="pearl"></span>
+    <span class="pearl pearl-rose"></span>
+    <span class="pearl"></span>
+    <span class="pearl pearl-lg"></span>
+  </div>
+</footer>
+
+<script>
+var sc=[{c:0,t:0},{c:0,t:0},{c:0,t:0}];
+var done={};
+
+function showToneTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.tone-tab').forEach(function(b){b.classList.remove('on')});
+  document.getElementById('tt-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+var curLv=0;
+function setLevel(n){
+  curLv=n;
+  document.querySelectorAll('.lvl-panel').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.ltab').forEach(function(b){b.classList.remove('on')});
+  document.getElementById('lv'+n).classList.add('on');
+  document.querySelectorAll('.ltab')[n].classList.add('on');
+}
+
+var expl={
+  '1_0':'一 перед 杯 bēi (T1) → yì T4. Правило: 一 + T1/T2/T3 → T4.',
+  '1_1':'一 перед 件 jiàn (T4) → yí T2. Правило: 一 + T4 → T2.',
+  '1_2':'一 перед 起 qǐ (T3) → yì T4.',
+  '1_3':'一 перед 定 dìng (T4) → yí T2.',
+  '1_4':'一 перед 直 zhí (T2) → yì T4.',
+  '1_5':'不 перед 好 hǎo (T3) → bù T4.',
+  '1_6':'不 перед 错 cuò (T4) → bú T2.',
+  '1_7':'不 перед 客 kè (T4) → bú T2.',
+  '1_8':'不 перед 知 zhī (T1) → bù T4.',
+  '1_9':'不 перед 明 míng (T2) → bù T4.',
+  '2_0':'一 перед 天 tiān (T1) → yì T4.',
+  '2_1':'一 перед 个 gè (T4) → yí T2.',
+  '2_2':'一 перед 起 qǐ (T3) → yì T4.',
+  '2_3':'不 перед 会 huì (T4) → bú T2.',
+  '2_4':'不 перед 喜 xǐ (T3) → bù T4.',
+  '2_5':'不太: 不 перед 太 tài (T4) → bú. 不想: 不 перед 想 xiǎng (T3) → bù.',
+  '2_6':'一 перед 直 zhí (T2) → yì T4.',
+  '2_7':'一 перед 定 dìng (T4) → yí T2.',
+  '3_0':'一个 (T4)→yí; 一直 (T2)→yì; 不爱 (T4)→bú; 一杯 (T1)→yì.',
+  '3_1':'不是 (T4)→bú; 不太 (T4)→bú.',
+  '3_2':'一起 (T3)→yì; 一张 (T1)→yì; 不要 (T4)→bú.',
+  '3_3':'不能 (T2)→bù; 不能 (T2)→bù; 一杯 (T1)→yì.',
+};
+
+function ans(id,label,ok,cid,bid){
+  if(done[id]) return;
+  done[id]=true;
+  var lv=parseInt(id[0])-1;
+  sc[lv].t++; if(ok) sc[lv].c++;
+  var card=document.getElementById(cid);
+  var blank=document.getElementById(bid);
+  var fb=document.getElementById('f'+id);
+  card.querySelectorAll('.opt-btn').forEach(function(b){b.disabled=true});
+  blank.textContent=label.split(' ')[0];
+  if(ok){
+    blank.className='blank ok';
+    card.className='ex-card answered-ok';
+    fb.textContent='Правильно. '+expl[id];
+    fb.className='fb ok';
+  } else {
+    blank.className='blank err';
+    card.className='ex-card answered-err';
+    fb.textContent='Ні. '+expl[id];
+    fb.className='fb err';
+    card.querySelectorAll('.opt-btn').forEach(function(b){
+      if(b.onclick.toString().indexOf(',true,')>-1) b.classList.add('reveal');
+    });
+  }
+  document.getElementById('s'+lv).textContent=sc[lv].c+' / '+sc[lv].t;
+}
+
+function ans2(id,label,ok,cid,bid1,bid2,v1,v2){
+  if(done[id]) return;
+  done[id]=true;
+  var lv=1;
+  sc[lv].t++; if(ok) sc[lv].c++;
+  var card=document.getElementById(cid);
+  var fb=document.getElementById('f'+id);
+  card.querySelectorAll('.opt-btn').forEach(function(b){b.disabled=true});
+  document.getElementById(bid1).textContent=v1;
+  document.getElementById(bid2).textContent=v2;
+  var cls=ok?'blank ok':'blank err';
+  document.getElementById(bid1).className=cls;
+  document.getElementById(bid2).className=cls;
+  if(ok){
+    card.className='ex-card answered-ok';
+    fb.textContent='Правильно. '+expl[id];
+    fb.className='fb ok';
+  } else {
+    card.className='ex-card answered-err';
+    fb.textContent='Ні. '+expl[id];
+    fb.className='fb err';
+    card.querySelectorAll('.opt-btn').forEach(function(b){
+      if(b.onclick.toString().indexOf(',true,')>-1) b.classList.add('reveal');
+    });
+  }
+  document.getElementById('s'+lv).textContent=sc[lv].c+' / '+sc[lv].t;
+}
+
+function ansT(id,vals,ok){
+  var tid='t'+id;
+  if(done[tid]) return;
+  done[tid]=true;
+  var lv=2;
+  sc[lv].t++; if(ok) sc[lv].c++;
+  var num=id.split('_')[1];
+  var card=document.getElementById('e3_'+num);
+  var fb=document.getElementById('f3_'+num);
+  card.querySelectorAll('.opt-btn').forEach(function(b){b.disabled=true});
+  var letters=['a','b','c','d'];
+  var cls=ok?'blank ok':'blank err';
+  for(var i=0;i<vals.length;i++){
+    var bl=document.getElementById('b3_'+num+letters[i]);
+    if(bl){bl.textContent=vals[i];bl.className=cls;}
+  }
+  if(ok){
+    card.className='ex-card answered-ok';
+    fb.textContent='Правильно! '+expl['3_'+num];
+    fb.className='fb ok';
+  } else {
+    card.className='ex-card answered-err';
+    fb.textContent='Ні. '+expl['3_'+num];
+    fb.className='fb err';
+    card.querySelectorAll('.opt-btn').forEach(function(b){
+      if(b.onclick.toString().indexOf(',true)')>-1) b.classList.add('reveal');
+    });
+  }
+  document.getElementById('s'+lv).textContent=sc[lv].c+' / '+sc[lv].t;
+}
+
+document.querySelectorAll('.nav-pill').forEach(function(pill){
+  pill.addEventListener('click',function(){
+    document.querySelectorAll('.nav-pill').forEach(function(p){p.classList.remove('active')});
+    pill.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
